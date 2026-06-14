@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heladictos 🍦 – El helado de todos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --celeste: #29B6E8;
+      --celeste-oscuro: #1A9ACA;
+      --amarillo: #FFD43B;
+      --amarillo-oscuro: #F0C020;
+      --rosa: #FF6EB4;
+      --rosa-claro: #FFE4F3;
+      --blanco: #FFFFFF;
+      --crema: #FFF9F0;
+      --gris-suave: #F4F4F4;
+      --texto: #2D2D2D;
+      --texto-suave: #666;
+      --verde: #4CAF50;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; color: var(--texto); background: var(--crema); overflow-x: hidden; }
+
+    /* NAVBAR */
+    nav {
+      background: var(--celeste); padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; position: sticky; top: 0; z-index: 200;
+      box-shadow: 0 2px 12px rgba(41,182,232,0.3);
+    }
+    .nav-logo { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: white; text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: white; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--amarillo); }
+    .nav-carrito {
+      background: var(--amarillo); color: var(--texto); border: none; border-radius: 50px;
+      padding: 0.45rem 1.1rem; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; display: flex; align-items: center; gap: 0.4rem; transition: background 0.2s, transform 0.1s;
+    }
+    .nav-carrito:hover { background: var(--amarillo-oscuro); transform: scale(1.04); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--celeste) 0%, #1A9ACA 50%, #0D7BAA 100%);
+      min-height: 520px; display: flex; align-items: center; justify-content: center;
+      padding: 3rem 2rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 20px);
+    }
+    .burbuja { position: absolute; border-radius: 50%; opacity: 0.15; background: white; }
+    .b1 { width: 200px; height: 200px; top: -60px; left: -60px; }
+    .b2 { width: 140px; height: 140px; bottom: -40px; right: 80px; }
+    .b3 { width: 80px; height: 80px; top: 30px; right: 220px; }
+    .hero-content { text-align: center; position: relative; z-index: 2; max-width: 700px; }
+    .hero-badge {
+      display: inline-block; background: var(--amarillo); color: var(--texto); font-weight: 800;
+      font-size: 0.85rem; padding: 0.3rem 1rem; border-radius: 50px; margin-bottom: 1rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .hero h1 { font-family: 'Fredoka One', cursive; font-size: clamp(3rem, 8vw, 5.5rem); color: white; line-height: 1.05; text-shadow: 3px 4px 0px rgba(0,0,0,0.15); margin-bottom: 0.6rem; }
+    .hero h1 span { color: var(--amarillo); }
+    .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.92); font-weight: 600; margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--amarillo); color: var(--texto); border: none; border-radius: 50px;
+      padding: 0.85rem 2.2rem; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem;
+      cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.18); transition: transform 0.15s, background 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.03); background: var(--amarillo-oscuro); }
+    .btn-secondary {
+      background: transparent; color: white; border: 2.5px solid rgba(255,255,255,0.7); border-radius: 50px;
+      padding: 0.85rem 2.2rem; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.05rem;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+    /* SECCIONES */
+    section { padding: 3.5rem 2rem; }
+    .section-title { font-family: 'Fredoka One', cursive; font-size: 2rem; text-align: center; margin-bottom: 0.3rem; color: var(--texto); }
+    .section-sub { text-align: center; color: var(--texto-suave); font-size: 1rem; font-weight: 600; margin-bottom: 2rem; }
+
+    /* PROMOS */
+    .promos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .promo-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+    }
+    .promo-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.14); }
+    .promo-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative; }
+    .promo-tag {
+      position: absolute; top: 12px; right: 12px; background: var(--rosa); color: white;
+      font-weight: 800; font-size: 0.78rem; padding: 0.25rem 0.7rem; border-radius: 50px; text-transform: uppercase;
+    }
+    .promo-body { padding: 1.2rem; }
+    .promo-body h3 { font-family: 'Fredoka One', cursive; font-size: 1.25rem; margin-bottom: 0.3rem; }
+    .promo-body p { color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .promo-footer { display: flex; align-items: center; justify-content: space-between; }
+    .promo-precio { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--celeste-oscuro); }
+    .promo-precio .desde { font-size: 0.85rem; color: var(--texto-suave); font-family: 'Nunito', sans-serif; font-weight: 700; }
+    .btn-agregar {
+      background: var(--celeste); color: white; border: none; border-radius: 50px;
+      padding: 0.5rem 1.2rem; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-agregar:hover { background: var(--celeste-oscuro); }
+
+    /* PEDIDO */
+    #pedido { background: white; }
+    .pedido-container { max-width: 860px; margin: 0 auto; }
+    .paso {
+      background: var(--crema); border-radius: 18px; padding: 1.5rem;
+      margin-bottom: 1.5rem; border: 2px solid transparent; transition: border-color 0.2s;
+    }
+    .paso:focus-within { border-color: var(--celeste); }
+    .paso-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .paso-num {
+      background: var(--celeste); color: white; font-family: 'Fredoka One', cursive; font-size: 1.1rem;
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .paso-titulo { font-family: 'Fredoka One', cursive; font-size: 1.15rem; }
+    .tipo-opciones { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .tipo-opcion {
+      flex: 1; min-width: 130px; border: 2.5px solid #E0E0E0; border-radius: 14px;
+      padding: 1rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: white;
+    }
+    .tipo-opcion input[type="radio"] { display: none; }
+    .tipo-opcion.selected { border-color: var(--celeste); background: #E8F7FD; }
+    .tipo-icono { font-size: 2.5rem; display: block; margin-bottom: 0.4rem; }
+    .tipo-nombre { font-weight: 700; font-size: 0.95rem; }
+    .bochas-selector { display: flex; align-items: center; gap: 1.2rem; }
+    .bocha-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid var(--celeste); background: white;
+      font-size: 1.3rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--celeste); transition: background 0.2s, color 0.2s; font-family: 'Fredoka One', cursive;
+    }
+    .bocha-btn:hover { background: var(--celeste); color: white; }
+    .bochas-count { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--texto); min-width: 40px; text-align: center; }
+    .bochas-precio { color: var(--texto-suave); font-size: 0.9rem; font-weight: 600; }
+    .sabores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+    .sabor-chip {
+      border: 2.5px solid #E0E0E0; border-radius: 50px; padding: 0.5rem 0.75rem; text-align: center;
+      cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: all 0.15s; background: white;
+      display: flex; align-items: center; gap: 0.4rem; justify-content: center;
+    }
+    .sabor-chip.selected { border-color: var(--celeste); background: #E8F7FD; color: var(--celeste-oscuro); }
+    .sabor-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+    .extras-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .extra-chip {
+      border: 2.5px solid #E0E0E0; border-radius: 50px; padding: 0.5rem 1rem; cursor: pointer;
+      font-weight: 700; font-size: 0.9rem; transition: all 0.15s; background: white; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .extra-chip.selected { border-color: var(--rosa); background: var(--rosa-claro); color: #C0006A; }
+    .resumen-pedido {
+      background: linear-gradient(135deg, var(--celeste) 0%, var(--celeste-oscuro) 100%);
+      border-radius: 18px; padding: 1.5rem; color: white; margin-top: 1rem;
+    }
+    .resumen-titulo { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 1rem; }
+    .resumen-item { display: flex; justify-content: space-between; font-size: 0.95rem; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .resumen-total { display: flex; justify-content: space-between; font-family: 'Fredoka One', cursive; font-size: 1.5rem; margin-top: 1rem; }
+    .btn-pedir {
+      width: 100%; background: var(--amarillo); color: var(--texto); border: none; border-radius: 50px;
+      padding: 1rem; font-family: 'Fredoka One', cursive; font-size: 1.2rem; cursor: pointer; margin-top: 1rem; transition: background 0.2s, transform 0.1s;
+    }
+    .btn-pedir:hover { background: var(--amarillo-oscuro); transform: scale(1.01); }
+
+    /* HORARIOS */
+    #horarios { background: var(--crema); }
+    .horarios-card { max-width: 560px; margin: 0 auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .horarios-header { background: var(--celeste); padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: white; }
+    .horarios-header h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; }
+    .horario-fila { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.5rem; border-bottom: 1px solid var(--gris-suave); }
+    .horario-fila:last-child { border-bottom: none; }
+    .horario-dia { font-weight: 700; }
+    .horario-hora { color: var(--celeste-oscuro); font-weight: 700; }
+    .badge-cerrado { background: #FFE0E0; color: #C00; font-size: 0.78rem; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 50px; }
+    .badge-abierto { background: #E0FFE8; color: #007A20; font-size: 0.78rem; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 50px; }
+    .horario-estado { font-size: 0.85rem; color: var(--texto-suave); font-weight: 600; margin-top: 0.3rem; }
+
+    /* MAPA */
+    #ubicacion { background: white; }
+    .mapa-container { max-width: 900px; margin: 0 auto; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+    .mapa-info { background: var(--celeste); padding: 1.2rem 1.5rem; color: white; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .mapa-info-item { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.95rem; }
+    .mapa-iframe { width: 100%; height: 380px; border: none; display: block; }
+
+    /* REGISTRO ACADÉMICO */
+    #registro { background: #F0F8FF; border-top: 4px solid var(--celeste); }
+    .registro-container { max-width: 900px; margin: 0 auto; }
+    .registro-intro {
+      background: white; border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;
+      border-left: 5px solid var(--celeste); box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .registro-intro h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--celeste-oscuro); margin-bottom: 0.5rem; }
+    .registro-intro p { color: var(--texto-suave); font-size: 0.95rem; line-height: 1.6; }
+    .tabla-wrapper { overflow-x: auto; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    table { width: 100%; border-collapse: collapse; background: white; font-size: 0.95rem; }
+    thead tr { background: var(--celeste); color: white; }
+    thead th { padding: 1rem 1.2rem; text-align: left; font-family: 'Fredoka One', cursive; font-size: 1rem; font-weight: 400; }
+    tbody tr { border-bottom: 1px solid #E8F4FD; transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #F0F8FF; }
+    tbody td { padding: 0.85rem 1.2rem; vertical-align: top; }
+    .campo-nombre { font-weight: 800; color: var(--celeste-oscuro); }
+    .tipo-badge {
+      display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .tipo-string { background: #E8F5E9; color: #2E7D32; }
+    .tipo-int { background: #E3F2FD; color: #1565C0; }
+    .tipo-float { background: #FFF3E0; color: #E65100; }
+    .tipo-boolean { background: #F3E5F5; color: #6A1B9A; }
+    .tipo-list { background: #FCE4EC; color: #880E4F; }
+    .clave-row { background: #FFFDE7 !important; }
+    .clave-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--amarillo); color: var(--texto); padding: 0.2rem 0.7rem;
+      border-radius: 50px; font-size: 0.78rem; font-weight: 800;
+    }
+    .clave-justificacion {
+      background: white; border-radius: 16px; padding: 1.5rem; margin-top: 2rem;
+      border-left: 5px solid var(--amarillo); box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .clave-justificacion h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--texto); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .clave-justificacion p { color: var(--texto-suave); font-size: 0.95rem; line-height: 1.7; }
+    .ejemplo-registro {
+      background: #1E1E2E; border-radius: 16px; padding: 1.5rem; margin-top: 2rem;
+      font-family: 'Courier New', monospace; font-size: 0.88rem; color: #CDD6F4;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15); overflow-x: auto;
+    }
+    .ejemplo-registro .comment { color: #6C7086; }
+    .ejemplo-registro .key { color: #89B4FA; }
+    .ejemplo-registro .str-val { color: #A6E3A1; }
+    .ejemplo-registro .num-val { color: #FAB387; }
+    .ejemplo-registro .bool-val { color: #CBA6F7; }
+    .ejemplo-titulo { font-family: 'Fredoka One', cursive; font-size: 1rem; color: #7F849C; margin-bottom: 1rem; }
+
+    /* FOOTER */
+    footer { background: var(--texto); color: rgba(255,255,255,0.85); text-align: center; padding: 2rem; }
+    footer .logo-footer { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: var(--amarillo); margin-bottom: 0.5rem; }
+    footer p { font-size: 0.9rem; }
+
+    /* MODAL PROMO */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 999; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: white; border-radius: 24px; padding: 2rem; max-width: 480px; width: 100%;
+      text-align: center; animation: popIn 0.3s ease; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-promo {
+      background: white; border-radius: 24px; padding: 0; max-width: 520px; width: 100%;
+      animation: popIn 0.3s ease; max-height: 92vh; overflow-y: auto;
+    }
+    @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-icono { font-size: 4rem; margin-bottom: 0.5rem; }
+    .modal h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--verde); }
+    .modal p { color: var(--texto-suave); margin-bottom: 1.5rem; }
+    .modal-detalle { background: var(--gris-suave); border-radius: 12px; padding: 1rem; text-align: left; margin-bottom: 1.5rem; font-size: 0.9rem; font-weight: 600; }
+    .modal-detalle div { padding: 0.2rem 0; }
+
+    .promo-modal-header { background: var(--celeste); border-radius: 24px 24px 0 0; padding: 1.5rem; color: white; text-align: center; }
+    .promo-modal-header h2 { font-family: 'Fredoka One', cursive; font-size: 1.6rem; margin-top: 0.5rem; }
+    .promo-modal-header p { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin-bottom: 0; }
+    .promo-modal-body { padding: 1.5rem; }
+    .promo-modal-label { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--texto); margin-bottom: 0.75rem; }
+    .promo-sabores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; margin-bottom: 1.2rem; }
+    .promo-sabor-chip {
+      border: 2.5px solid #E0E0E0; border-radius: 50px; padding: 0.45rem 0.6rem;
+      cursor: pointer; font-weight: 700; font-size: 0.82rem; transition: all 0.15s; background: white;
+      display: flex; align-items: center; gap: 0.35rem; justify-content: center;
+    }
+    .promo-sabor-chip.selected { border-color: var(--celeste); background: #E8F7FD; color: var(--celeste-oscuro); }
+    .promo-extras-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; }
+    .promo-extra-chip {
+      border: 2.5px solid #E0E0E0; border-radius: 50px; padding: 0.4rem 0.9rem;
+      cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: all 0.15s; background: white; display: flex; align-items: center; gap: 0.35rem;
+    }
+    .promo-extra-chip.selected { border-color: var(--rosa); background: var(--rosa-claro); color: #C0006A; }
+    .promo-resumen-mini {
+      background: linear-gradient(135deg, var(--celeste), var(--celeste-oscuro));
+      border-radius: 14px; padding: 1rem 1.2rem; color: white; margin-bottom: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .promo-resumen-mini .label { font-size: 0.9rem; font-weight: 600; opacity: 0.9; }
+    .promo-resumen-mini .precio { font-family: 'Fredoka One', cursive; font-size: 1.5rem; }
+    .promo-modal-btns { display: flex; gap: 0.75rem; }
+    .btn-cancelar {
+      flex: 1; background: var(--gris-suave); color: var(--texto); border: none; border-radius: 50px;
+      padding: 0.85rem; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-cancelar:hover { background: #E0E0E0; }
+    .btn-confirmar-promo {
+      flex: 2; background: var(--amarillo); color: var(--texto); border: none; border-radius: 50px;
+      padding: 0.85rem; font-family: 'Fredoka One', cursive; font-size: 1.1rem; cursor: pointer; transition: background 0.2s, transform 0.1s;
+    }
+    .btn-confirmar-promo:hover { background: var(--amarillo-oscuro); transform: scale(1.02); }
+    .bochas-info { background: #E8F7FD; border-radius: 10px; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 700; color: var(--celeste-oscuro); margin-bottom: 1rem; }
+
+    @media (max-width: 600px) { .nav-links { display: none; } .hero h1 { font-size: 3rem; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">🍦 Heladictos</a>
+  <ul class="nav-links">
+    <li><a href="#promos">Promos</a></li>
+    <li><a href="#pedido">Armar Pedido</a></li>
+    <li><a href="#horarios">Horarios</a></li>
+    <li><a href="#ubicacion">Dónde estamos</a></li>
+    <li><a href="#registro">📋 Registro</a></li>
+  </ul>
+  <button class="nav-carrito" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">🛒 Mi Pedido</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="burbuja b1"></div>
+  <div class="burbuja b2"></div>
+  <div class="burbuja b3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌟 El helado de Resistencia</div>
+    <h1>Hola, <span>Heladictos</span> 🍦</h1>
+    <p>Helados artesanales para todos los bolsillos. Más de 20 sabores, promos increíbles y entrega en tu casa.</p>
+    <div class="hero-btns">
+      <a href="#pedido" class="btn-primary">🍨 Armar mi helado</a>
+      <a href="#promos" class="btn-secondary">Ver promos del día</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOS -->
+<section id="promos">
+  <h2 class="section-title">🎉 Promos del día</h2>
+  <p class="section-sub">Precios para todos los bolsillos — actualizados cada semana</p>
+  <div class="promos-grid">
+
+    <div class="promo-card">
+      <div class="promo-img" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+        🍦<span class="promo-tag">🔥 Más vendido</span>
+      </div>
+      <div class="promo-body">
+        <h3>Pote 1/4 kg</h3>
+        <p>El clásico. Elegí hasta 2 sabores y llevalo a casa.</p>
+        <div class="promo-footer">
+          <div class="promo-precio"><span class="desde">desde</span><br>$3.200</div>
+          <button class="btn-agregar" onclick="abrirModalPromo({id:'cuarto', nombre:'Pote 1/4 kg', emoji:'🍦', precio:3200, maxSabores:2, descripcion:'El clásico pote para uno. Hasta 2 sabores.'})">+ Pedir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-img" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB);">
+        🍨<span class="promo-tag">💙 Familiar</span>
+      </div>
+      <div class="promo-body">
+        <h3>Pote 1/2 kg</h3>
+        <p>Ideal para compartir. Hasta 3 sabores a elección.</p>
+        <div class="promo-footer">
+          <div class="promo-precio"><span class="desde">desde</span><br>$5.800</div>
+          <button class="btn-agregar" onclick="abrirModalPromo({id:'medio', nombre:'Pote 1/2 kg', emoji:'🍨', precio:5800, maxSabores:3, descripcion:'Para compartir. Hasta 3 sabores.'})">+ Pedir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-img" style="background: linear-gradient(135deg, #F3E5F5, #E1BEE7);">
+        🪣<span class="promo-tag">👨‍👩‍👧 XL</span>
+      </div>
+      <div class="promo-body">
+        <h3>Pote 1 kg</h3>
+        <p>Para toda la familia. Hasta 4 sabores distintos.</p>
+        <div class="promo-footer">
+          <div class="promo-precio"><span class="desde">desde</span><br>$10.500</div>
+          <button class="btn-agregar" onclick="abrirModalPromo({id:'kilo', nombre:'Pote 1 kg', emoji:'🪣', precio:10500, maxSabores:4, descripcion:'Para toda la familia. Hasta 4 sabores.'})">+ Pedir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-img" style="background: linear-gradient(135deg, #FFF8E1, #FFECB3);">
+        🍦<span class="promo-tag">🎀 2x1</span>
+      </div>
+      <div class="promo-body">
+        <h3>2x1 Cucurucho</h3>
+        <p>Lunes y miércoles: dos cucuruchos de 2 bochas al precio de uno.</p>
+        <div class="promo-footer">
+          <div class="promo-precio"><span class="desde">solo</span><br>$2.100</div>
+          <button class="btn-agregar" onclick="abrirModalPromo({id:'cucurucho2x1', nombre:'2x1 Cucuruchos', emoji:'🍦', precio:2100, maxSabores:4, descripcion:'Dos cucuruchos con 2 bochas cada uno. Elegí hasta 4 sabores en total (2 por cucurucho).'})">+ Pedir</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PEDIDO PERSONALIZADO -->
+<section id="pedido">
+  <h2 class="section-title">🛠️ Armá tu pedido</h2>
+  <p class="section-sub">Paso a paso, como te gusta</p>
+  <div class="pedido-container">
+
+    <div class="paso">
+      <div class="paso-header"><div class="paso-num">1</div><div class="paso-titulo">¿Cómo lo querés?</div></div>
+      <div class="tipo-opciones">
+        <label class="tipo-opcion selected" id="opt-pote">
+          <input type="radio" name="tipo" value="pote" checked onchange="seleccionarTipo(this)">
+          <span class="tipo-icono">🍨</span><span class="tipo-nombre">Pote</span>
+        </label>
+        <label class="tipo-opcion" id="opt-cucurucho">
+          <input type="radio" name="tipo" value="cucurucho" onchange="seleccionarTipo(this)">
+          <span class="tipo-icono">🍦</span><span class="tipo-nombre">Cucurucho</span>
+        </label>
+        <label class="tipo-opcion" id="opt-vasito">
+          <input type="radio" name="tipo" value="vasito" onchange="seleccionarTipo(this)">
+          <span class="tipo-icono">🥤</span><span class="tipo-nombre">Vasito</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header"><div class="paso-num">2</div><div class="paso-titulo">¿Cuántas bochas?</div></div>
+      <div class="bochas-selector">
+        <button class="bocha-btn" onclick="cambiarBochas(-1)">−</button>
+        <div class="bochas-count" id="bochas-display">2</div>
+        <button class="bocha-btn" onclick="cambiarBochas(1)">+</button>
+        <span class="bochas-precio" id="bochas-label">2 bochas • Máx. 6</span>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header">
+        <div class="paso-num">3</div>
+        <div class="paso-titulo">Elegí tus sabores <span style="font-family:Nunito;font-size:0.85rem;font-weight:600;color:var(--texto-suave)">(hasta <span id="max-sabores">2</span>)</span></div>
+      </div>
+      <div class="sabores-grid" id="sabores-grid"></div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-header"><div class="paso-num">4</div><div class="paso-titulo">¿Agregás algo? <span style="font-family:Nunito;font-size:0.85rem;font-weight:600;color:var(--texto-suave)">(opcional)</span></div></div>
+      <div class="extras-grid" id="extras-grid"></div>
+    </div>
+
+    <div class="resumen-pedido">
+      <div class="resumen-titulo">🧾 Tu pedido</div>
+      <div id="resumen-items"></div>
+      <div class="resumen-total"><span>Total</span><span id="total-precio">$0</span></div>
+      <button class="btn-pedir" onclick="confirmarPedido()">🛒 ¡Pedir ahora!</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section id="horarios">
+  <h2 class="section-title">🕐 Horarios</h2>
+  <p class="section-sub">Siempre listos para vos</p>
+  <div class="horarios-card">
+    <div class="horarios-header"><span style="font-size:1.5rem">📅</span><h3>Heladictos — Resistencia, Chaco</h3></div>
+    <div class="horario-fila">
+      <div><div class="horario-dia">Lunes a Viernes</div><div class="horario-estado">⚡ Promo 2x1 cucuruchos los lunes y miércoles</div></div>
+      <div style="text-align:right"><div class="horario-hora">14:00 – 23:30</div><span class="badge-abierto">Abierto</span></div>
+    </div>
+    <div class="horario-fila">
+      <div><div class="horario-dia">Sábados</div><div class="horario-estado">🎉 Jornada extendida</div></div>
+      <div style="text-align:right"><div class="horario-hora">12:00 – 00:30</div><span class="badge-abierto">Abierto</span></div>
+    </div>
+    <div class="horario-fila">
+      <div><div class="horario-dia">Domingos</div><div class="horario-estado">🌙 Horario reducido</div></div>
+      <div style="text-align:right"><div class="horario-hora">15:00 – 22:00</div><span class="badge-abierto">Abierto</span></div>
+    </div>
+    <div class="horario-fila" style="background:#FFF5F5">
+      <div><div class="horario-dia">Feriados nacionales</div></div>
+      <div style="text-align:right"><span class="badge-cerrado">Consultar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <h2 class="section-title">📍 ¿Dónde estamos?</h2>
+  <p class="section-sub">Encontranos frente a la UTN FRRe, Resistencia, Chaco</p>
+  <div class="mapa-container">
+    <div class="mapa-info">
+      <div class="mapa-info-item">📍 French 414, frente a UTN FRRe</div>
+      <div class="mapa-info-item">🏙️ Resistencia, Chaco</div>
+      <div class="mapa-info-item">📞 (0362) 555-1234</div>
+    </div>
+    <iframe class="mapa-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3539.543!2d-59.00186!3d-27.45091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94450cf9be16da5d%3A0xf0f3b0c2a8d4dab4!2sUTN%20Facultad%20Regional%20Resistencia!5e0!3m2!1ses!2sar!4v1"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Heladictos"></iframe>
+  </div>
+</section>
+
+<!-- REGISTRO ACADÉMICO -->
+<section id="registro">
+  <h2 class="section-title">📋 Diseño del Registro</h2>
+  <p class="section-sub">Actividad Formativa N.º 2 — Algoritmos y Estructuras de Datos ISI 2026</p>
+  <div class="registro-container">
+
+    <div class="registro-intro">
+      <h3>📦 Registro principal: <code>Producto_Helado</code></h3>
+      <p>Este registro modela cada producto de helado ofrecido en la plataforma Heladictos. Representa tanto los potes para llevar como los cucuruchos y vasitos que se arman en el momento. Cada instancia del registro corresponde a <strong>un pedido específico</strong> de un producto, con sus características y personalizaciones elegidas por el cliente.</p>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre del campo</th>
+            <th>Tipo de dato</th>
+            <th>Descripción</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="clave-row">
+            <td>1</td>
+            <td class="campo-nombre">id_pedido <span class="clave-badge">🔑 CLAVE</span></td>
+            <td><span class="tipo-badge tipo-string">String</span></td>
+            <td>Identificador único del pedido generado automáticamente. Combina fecha, hora y número correlativo.</td>
+            <td><code>"PED-20260614-001"</code></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="campo-nombre">nombre_producto</td>
+            <td><span class="tipo-badge tipo-string">String</span></td>
+            <td>Nombre del producto o promo seleccionada por el cliente.</td>
+            <td><code>"Pote 1/2 kg"</code></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="campo-nombre">tipo_envase</td>
+            <td><span class="tipo-badge tipo-string">String</span></td>
+            <td>Forma de presentación del helado: pote, cucurucho o vasito.</td>
+            <td><code>"pote"</code></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="campo-nombre">cantidad_bochas</td>
+            <td><span class="tipo-badge tipo-int">Entero</span></td>
+            <td>Número de bochas de helado elegidas. Rango válido: 1 a 6.</td>
+            <td><code>3</code></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="campo-nombre">sabores</td>
+            <td><span class="tipo-badge tipo-list">Lista de String</span></td>
+            <td>Lista de sabores elegidos por el cliente. La cantidad de elementos no puede superar cantidad_bochas.</td>
+            <td><code>["Chocolate", "Dulce de leche", "Frutilla"]</code></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="campo-nombre">extras</td>
+            <td><span class="tipo-badge tipo-list">Lista de String</span></td>
+            <td>Lista de ingredientes adicionales opcionales (salsas, crema, granizado, cucurucho extra).</td>
+            <td><code>["Salsa de chocolate", "Crema batida"]</code></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="campo-nombre">precio_base</td>
+            <td><span class="tipo-badge tipo-float">Real</span></td>
+            <td>Precio del producto sin contar extras. En pesos argentinos.</td>
+            <td><code>5800.00</code></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="campo-nombre">precio_extras</td>
+            <td><span class="tipo-badge tipo-float">Real</span></td>
+            <td>Suma del costo de todos los extras agregados al pedido.</td>
+            <td><code>600.00</code></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="campo-nombre">precio_total</td>
+            <td><span class="tipo-badge tipo-float">Real</span></td>
+            <td>Precio final del pedido (precio_base + precio_extras).</td>
+            <td><code>6400.00</code></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="campo-nombre">es_promo</td>
+            <td><span class="tipo-badge tipo-boolean">Booleano</span></td>
+            <td>Indica si el pedido corresponde a una promoción especial del día.</td>
+            <td><code>false</code></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td class="campo-nombre">fecha_hora</td>
+            <td><span class="tipo-badge tipo-string">String (fecha)</span></td>
+            <td>Fecha y hora en que se realizó el pedido, en formato ISO.</td>
+            <td><code>"2026-06-14 20:35:00"</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="clave-justificacion">
+      <h3>🔑 Identificación y justificación de la clave: <code>id_pedido</code></h3>
+      <p>
+        Se eligió <strong>id_pedido</strong> como clave del registro porque es el único campo que garantiza que cada pedido pueda identificarse de forma <strong>única e inequívoca</strong> dentro del sistema. Los demás campos pueden repetirse fácilmente: dos clientes distintos pueden pedir el mismo sabor, el mismo tipo de envase o pagar el mismo precio. En cambio, <strong>id_pedido</strong> es generado automáticamente combinando la fecha, la hora y un número correlativo (por ejemplo: <code>"PED-20260614-001"</code>), lo que hace imposible que dos pedidos compartan el mismo valor.<br><br>
+        Además, contar con una clave alfanumérica como esta permite ordenar los pedidos cronológicamente, buscarlos de forma eficiente y hacer referencias cruzadas (por ejemplo, para confirmar un envío o resolver un reclamo), cumpliendo así con las propiedades fundamentales que debe tener una clave de registro: <strong>unicidad, estabilidad e identificación inequívoca</strong>.
+      </p>
+    </div>
+
+    <div class="ejemplo-registro">
+      <div class="ejemplo-titulo">// Ejemplo de una instancia del registro Producto_Helado</div>
+      <pre>
+<span class="key">Producto_Helado</span> {
+  <span class="key">id_pedido</span>:        <span class="str-val">"PED-20260614-007"</span>   <span class="comment">// CLAVE — identificador único</span>
+  <span class="key">nombre_producto</span>: <span class="str-val">"Pote 1/2 kg"</span>
+  <span class="key">tipo_envase</span>:     <span class="str-val">"pote"</span>
+  <span class="key">cantidad_bochas</span>: <span class="num-val">3</span>
+  <span class="key">sabores</span>:         <span class="str-val">["Chocolate", "Dulce de leche", "Frutilla"]</span>
+  <span class="key">extras</span>:          <span class="str-val">["Salsa de chocolate", "Crema batida"]</span>
+  <span class="key">precio_base</span>:     <span class="num-val">5800.00</span>
+  <span class="key">precio_extras</span>:   <span class="num-val">600.00</span>
+  <span class="key">precio_total</span>:    <span class="num-val">6400.00</span>
+  <span class="key">es_promo</span>:        <span class="bool-val">false</span>
+  <span class="key">fecha_hora</span>:      <span class="str-val">"2026-06-14 20:35:00"</span>
+}</pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-footer">🍦 Heladictos</div>
+  <p>El helado de Resistencia — para todos los bolsillos 💛</p>
+  <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.6">© 2026 Heladictos · Resistencia, Chaco, Argentina</p>
+</footer>
+
+<!-- MODAL PROMO -->
+<div class="modal-overlay" id="modal-promo">
+  <div class="modal-promo">
+    <div class="promo-modal-header">
+      <div id="mp-emoji" style="font-size:3rem">🍦</div>
+      <h2 id="mp-nombre">Pote 1/4 kg</h2>
+      <p id="mp-desc">Descripción del producto</p>
+    </div>
+    <div class="promo-modal-body">
+      <div class="bochas-info" id="mp-bochas-info">Elegí hasta 2 sabores</div>
+      <div class="promo-modal-label">🍨 Elegí tus sabores:</div>
+      <div class="promo-sabores-grid" id="mp-sabores-grid"></div>
+      <div class="promo-modal-label">✨ ¿Agregás algo? (opcional)</div>
+      <div class="promo-extras-row" id="mp-extras-row"></div>
+      <div class="promo-resumen-mini">
+        <div><div class="label">Total del pedido</div><div id="mp-extras-label" style="font-size:0.8rem;opacity:0.8"></div></div>
+        <div class="precio" id="mp-total">$0</div>
+      </div>
+      <div class="promo-modal-btns">
+        <button class="btn-cancelar" onclick="cerrarModalPromo()">Cancelar</button>
+        <button class="btn-confirmar-promo" onclick="confirmarPromo()">🛒 ¡Pedir esta promo!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMACIÓN -->
+<div class="modal-overlay" id="modal-confirmacion">
+  <div class="modal">
+    <div class="modal-icono">🎉</div>
+    <h2>¡Pedido enviado!</h2>
+    <p>Ya estamos preparando tu helado con amor 🍦</p>
+    <div class="modal-detalle" id="modal-detalle"></div>
+    <button class="btn-primary" style="width:100%" onclick="cerrarModalConfirmacion()">🍦 Hacer otro pedido</button>
+  </div>
+</div>
+
+<script>
+  // ===== DATA =====
+  const sabores = [
+    { nombre: "Chocolate",       color: "#5D3A1A", emoji: "🍫" },
+    { nombre: "Vainilla",        color: "#F5DEB3", emoji: "🍮" },
+    { nombre: "Frutilla",        color: "#E91E63", emoji: "🍓" },
+    { nombre: "Dulce de leche",  color: "#C8860A", emoji: "🐮" },
+    { nombre: "Limón",           color: "#CDDC39", emoji: "🍋" },
+    { nombre: "Crema del cielo", color: "#FFF8DC", emoji: "☁️" },
+    { nombre: "Menta chip",      color: "#4CAF50", emoji: "🌿" },
+    { nombre: "Tramontana",      color: "#9C27B0", emoji: "💜" },
+    { nombre: "Maracuyá",        color: "#FF9800", emoji: "🌺" },
+    { nombre: "Oreo",            color: "#333333", emoji: "🍪" },
+    { nombre: "Mousse limón",    color: "#E8F5E9", emoji: "🍈" },
+    { nombre: "Banana split",    color: "#FFE0B2", emoji: "🍌" },
+  ];
+
+  const extras = [
+    { nombre: "Cucurucho extra",         emoji: "🍦", precio: 200 },
+    { nombre: "Salsa de chocolate",      emoji: "🍫", precio: 300 },
+    { nombre: "Salsa de frutilla",       emoji: "🍓", precio: 300 },
+    { nombre: "Salsa de dulce de leche", emoji: "🐮", precio: 300 },
+    { nombre: "Crema batida",            emoji: "🤍", precio: 250 },
+    { nombre: "Granizado",               emoji: "✨", precio: 150 },
+  ];
+
+  // ===== STATE PEDIDO CUSTOM =====
+  let estado = { tipo: 'pote', bochas: 2, saboresSeleccionados: [], extrasSeleccionados: [] };
+  const PRECIO_BOCHA = 1200;
+  const PRECIO_BASE_TIPO = { pote: 400, cucurucho: 0, vasito: 200 };
+
+  // ===== STATE MODAL PROMO =====
+  let promoActual = null;
+  let promoSaboresSeleccionados = [];
+  let promoExtrasSeleccionados = [];
+
+  // ===== INIT =====
+  function init() {
+    renderSabores();
+    renderExtras();
+    actualizarResumen();
+  }
+
+  function renderSabores() {
+    document.getElementById('sabores-grid').innerHTML = sabores.map((s, i) => `
+      <div class="sabor-chip" id="sabor-${i}" onclick="toggleSabor(${i})">
+        <div class="sabor-dot" style="background:${s.color};border:1.5px solid rgba(0,0,0,0.15)"></div>
+        ${s.emoji} ${s.nombre}
+      </div>`).join('');
+  }
+
+  function renderExtras() {
+    document.getElementById('extras-grid').innerHTML = extras.map((e, i) => `
+      <div class="extra-chip" id="extra-${i}" onclick="toggleExtra(${i})">
+        ${e.emoji} ${e.nombre} <span style="color:var(--texto-suave);font-size:0.8rem">+$${e.precio}</span>
+      </div>`).join('');
+  }
+
+  function seleccionarTipo(input) {
+    document.querySelectorAll('.tipo-opcion').forEach(o => o.classList.remove('selected'));
+    input.closest('.tipo-opcion').classList.add('selected');
+    estado.tipo = input.value;
+    actualizarResumen();
+  }
+
+  function cambiarBochas(delta) {
+    estado.bochas = Math.max(1, Math.min(6, estado.bochas + delta));
+    document.getElementById('bochas-display').textContent = estado.bochas;
+    document.getElementById('bochas-label').textContent = `${estado.bochas} bocha${estado.bochas > 1 ? 's' : ''} • Máx. 6`;
+    document.getElementById('max-sabores').textContent = estado.bochas;
+    while (estado.saboresSeleccionados.length > estado.bochas) {
+      const idx = estado.saboresSeleccionados.pop();
+      document.getElementById(`sabor-${idx}`).classList.remove('selected');
+    }
+    actualizarResumen();
+  }
+
+  function toggleSabor(idx) {
+    if (estado.saboresSeleccionados.includes(idx)) {
+      estado.saboresSeleccionados = estado.saboresSeleccionados.filter(i => i !== idx);
+      document.getElementById(`sabor-${idx}`).classList.remove('selected');
+    } else {
+      if (estado.saboresSeleccionados.length >= estado.bochas) {
+        alert(`Con ${estado.bochas} bocha${estado.bochas > 1 ? 's' : ''} podés elegir máximo ${estado.bochas} sabor${estado.bochas > 1 ? 'es' : ''} 🍦`);
+        return;
+      }
+      estado.saboresSeleccionados.push(idx);
+      document.getElementById(`sabor-${idx}`).classList.add('selected');
+    }
+    actualizarResumen();
+  }
+
+  function toggleExtra(idx) {
+    if (estado.extrasSeleccionados.includes(idx)) {
+      estado.extrasSeleccionados = estado.extrasSeleccionados.filter(i => i !== idx);
+      document.getElementById(`extra-${idx}`).classList.remove('selected');
+    } else {
+      estado.extrasSeleccionados.push(idx);
+      document.getElementById(`extra-${idx}`).classList.add('selected');
+    }
+    actualizarResumen();
+  }
+
+  function actualizarResumen() {
+    const tipoLabel = { pote: '🍨 Pote', cucurucho: '🍦 Cucurucho', vasito: '🥤 Vasito' };
+    const saboresTexto = estado.saboresSeleccionados.length
+      ? estado.saboresSeleccionados.map(i => sabores[i].emoji + ' ' + sabores[i].nombre).join(', ')
+      : '— ninguno aún';
+    const precioBase = PRECIO_BASE_TIPO[estado.tipo] + (estado.bochas * PRECIO_BOCHA);
+    const precioExtras = estado.extrasSeleccionados.reduce((acc, i) => acc + extras[i].precio, 0);
+    const total = precioBase + precioExtras;
+    document.getElementById('resumen-items').innerHTML = `
+      <div class="resumen-item"><span>${tipoLabel[estado.tipo]}</span><span>✓</span></div>
+      <div class="resumen-item"><span>${estado.bochas} bocha${estado.bochas > 1 ? 's' : ''}</span><span>$${(estado.bochas * PRECIO_BOCHA).toLocaleString('es-AR')}</span></div>
+      <div class="resumen-item"><span>Sabores: ${saboresTexto}</span><span></span></div>
+      ${precioExtras > 0 ? `<div class="resumen-item"><span>Extras</span><span>$${precioExtras.toLocaleString('es-AR')}</span></div>` : ''}
+    `;
+    document.getElementById('total-precio').textContent = '$' + total.toLocaleString('es-AR');
+  }
+
+  function confirmarPedido() {
+    if (estado.saboresSeleccionados.length === 0) { alert('¡Elegí al menos un sabor! 🍦'); return; }
+    const tipoLabel = { pote: 'Pote', cucurucho: 'Cucurucho', vasito: 'Vasito' };
+    const saboresTexto = estado.saboresSeleccionados.map(i => sabores[i].nombre).join(', ');
+    const extrasTexto = estado.extrasSeleccionados.map(i => extras[i].nombre).join(', ') || 'Sin extras';
+    const precioBase = PRECIO_BASE_TIPO[estado.tipo] + (estado.bochas * PRECIO_BOCHA);
+    const precioExtras = estado.extrasSeleccionados.reduce((acc, i) => acc + extras[i].precio, 0);
+    const total = precioBase + precioExtras;
+    document.getElementById('modal-detalle').innerHTML = `
+      <div>📦 ${tipoLabel[estado.tipo]} · ${estado.bochas} bocha${estado.bochas > 1 ? 's' : ''}</div>
+      <div>🍨 Sabores: ${saboresTexto}</div>
+      <div>✨ Extras: ${extrasTexto}</div>
+      <div style="margin-top:0.5rem;font-size:1.05rem;color:var(--celeste-oscuro)">💰 Total: $${total.toLocaleString('es-AR')}</div>
+    `;
+    document.getElementById('modal-confirmacion').classList.add('active');
+  }
+
+  function cerrarModalConfirmacion() {
+    document.getElementById('modal-confirmacion').classList.remove('active');
+    estado = { tipo: 'pote', bochas: 2, saboresSeleccionados: [], extrasSeleccionados: [] };
+    document.querySelectorAll('.sabor-chip').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.extra-chip').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.tipo-opcion').forEach(c => c.classList.remove('selected'));
+    document.getElementById('opt-pote').classList.add('selected');
+    document.getElementById('bochas-display').textContent = '2';
+    document.getElementById('bochas-label').textContent = '2 bochas • Máx. 6';
+    document.getElementById('max-sabores').textContent = '2';
+    actualizarResumen();
+  }
+
+  // ===== MODAL PROMO =====
+  function abrirModalPromo(promo) {
+    promoActual = promo;
+    promoSaboresSeleccionados = [];
+    promoExtrasSeleccionados = [];
+
+    document.getElementById('mp-emoji').textContent = promo.emoji;
+    document.getElementById('mp-nombre').textContent = promo.nombre;
+    document.getElementById('mp-desc').textContent = promo.descripcion;
+    document.getElementById('mp-bochas-info').textContent = `Podés elegir hasta ${promo.maxSabores} sabor${promo.maxSabores > 1 ? 'es' : ''}`;
+
+    // Sabores
+    document.getElementById('mp-sabores-grid').innerHTML = sabores.map((s, i) => `
+      <div class="promo-sabor-chip" id="mps-${i}" onclick="togglePromoSabor(${i})">
+        <div class="sabor-dot" style="background:${s.color};border:1px solid rgba(0,0,0,0.12)"></div>
+        ${s.emoji} ${s.nombre}
+      </div>`).join('');
+
+    // Extras
+    document.getElementById('mp-extras-row').innerHTML = extras.map((e, i) => `
+      <div class="promo-extra-chip" id="mpe-${i}" onclick="togglePromoExtra(${i})">
+        ${e.emoji} ${e.nombre} <span style="color:var(--texto-suave);font-size:0.78rem">+$${e.precio}</span>
+      </div>`).join('');
+
+    actualizarTotalPromo();
+    document.getElementById('modal-promo').classList.add('active');
+  }
+
+  function cerrarModalPromo() {
+    document.getElementById('modal-promo').classList.remove('active');
+    promoActual = null;
+  }
+
+  function togglePromoSabor(idx) {
+    if (promoSaboresSeleccionados.includes(idx)) {
+      promoSaboresSeleccionados = promoSaboresSeleccionados.filter(i => i !== idx);
+      document.getElementById(`mps-${idx}`).classList.remove('selected');
+    } else {
+      if (promoSaboresSeleccionados.length >= promoActual.maxSabores) {
+        alert(`Esta promo permite hasta ${promoActual.maxSabores} sabor${promoActual.maxSabores > 1 ? 'es' : ''} 🍦`);
+        return;
+      }
+      promoSaboresSeleccionados.push(idx);
+      document.getElementById(`mps-${idx}`).classList.add('selected');
+    }
+    actualizarTotalPromo();
+  }
+
+  function togglePromoExtra(idx) {
+    if (promoExtrasSeleccionados.includes(idx)) {
+      promoExtrasSeleccionados = promoExtrasSeleccionados.filter(i => i !== idx);
+      document.getElementById(`mpe-${idx}`).classList.remove('selected');
+    } else {
+      promoExtrasSeleccionados.push(idx);
+      document.getElementById(`mpe-${idx}`).classList.add('selected');
+    }
+    actualizarTotalPromo();
+  }
+
+  function actualizarTotalPromo() {
+    const precioExtras = promoExtrasSeleccionados.reduce((acc, i) => acc + extras[i].precio, 0);
+    const total = promoActual.precio + precioExtras;
+    document.getElementById('mp-total').textContent = '$' + total.toLocaleString('es-AR');
+    document.getElementById('mp-extras-label').textContent = precioExtras > 0
+      ? `Promo $${promoActual.precio.toLocaleString('es-AR')} + extras $${precioExtras.toLocaleString('es-AR')}`
+      : `Precio base de la promo`;
+  }
+
+  function confirmarPromo() {
+    if (promoSaboresSeleccionados.length === 0) { alert('¡Elegí al menos un sabor! 🍦'); return; }
+    const saboresTexto = promoSaboresSeleccionados.map(i => sabores[i].nombre).join(', ');
+    const extrasTexto = promoExtrasSeleccionados.map(i => extras[i].nombre).join(', ') || 'Sin extras';
+    const precioExtras = promoExtrasSeleccionados.reduce((acc, i) => acc + extras[i].precio, 0);
+    const total = promoActual.precio + precioExtras;
+
+    document.getElementById('modal-detalle').innerHTML = `
+      <div>${promoActual.emoji} ${promoActual.nombre}</div>
+      <div>🍨 Sabores: ${saboresTexto}</div>
+      <div>✨ Extras: ${extrasTexto}</div>
+      <div style="margin-top:0.5rem;font-size:1.05rem;color:var(--celeste-oscuro)">💰 Total: $${total.toLocaleString('es-AR')}</div>
+    `;
+    cerrarModalPromo();
+    document.getElementById('modal-confirmacion').classList.add('active');
+  }
+
+  // cerrar modales clickeando afuera
+  document.getElementById('modal-promo').addEventListener('click', function(e) { if (e.target === this) cerrarModalPromo(); });
+  document.getElementById('modal-confirmacion').addEventListener('click', function(e) { if (e.target === this) cerrarModalConfirmacion(); });
+
+  init();
+</script>
+</body>
+</html>
